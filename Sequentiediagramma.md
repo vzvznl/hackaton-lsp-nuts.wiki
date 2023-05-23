@@ -1,66 +1,66 @@
 Sequentiediagrammen
 [API-specificaties Nuts-ode: ](https://nuts-node.readthedocs.io/en/stable/pages/integrating/api.html)
 
-1.1 Onboarding
+# 1.1 Onboarding
 [Onboarding](https://www.planttext.com/?text=xLXjJ-D64FwUNp7Yf0gaciBrUbKHe3DtrGcr0XJk-90lrTeUx2NshhjU1v9VtzdrszfEmijLQf7k0oBUpDlEFFFCn1yApPGkitJ2IYr5cGMeu73_OFzWSYOVuABKnLy5YeXEtqZ5H8mAemb0Jbeyv3aJ6dQkAu7hPQ4nsm5MG7KoaAiEBsI44_e4WNoOq1_i-9VJBxvdNC4VCiyn5IIo0sy-AqGni3754FcYjZ88OtfcuuLpOMDGHJYGO5761SlpnZrK_czcDpDozoUF4_rPiUKQkpFVuxNLW0kGojptxS5GSdOv_UpvPrPmnO9Qxl2tePmVAImAL5p4b1L5zx4gB8gAMkVT-pLHt8YFLcuXmbhibr48FfLHyO9fZhLf2hwoNkgeLdj_q5R0AK6RNDYTIHKp9WAE9BxN9ESiBN7I3meBMQgmTRNxS7wzL-NfuR1szglZB5QopE7wzozVh-0dk1I1P2gYB4mc9oTGeAOl5oGiLG4d9wsuFR-nv-31cP8YaMM5BmUrdB8Iq56DHk_K0TmHX0gPHlXq_ibeXPelp6EBKt24DwZESPap_aHXyWEH3CiCXHvfj2f7SEmAdf9aXEFW7DrZqdLxW8mTGR6agvCXp_6uCH4AOqvzge3ESia5DSmF4CeoosKf8WBbWbCzWtZb5Ot_TUaIafwLGOLzXDOS2Eh1K6OP3B_eR7gt2LUZxoKLCsbEoSBcWAoI3U6HQfHvz3-e1YcinR8X7W9qOs4zd1lIWe6lJP1kISxSin_S1WCki9-aC4hd80UdRH3RK-g4shDmtAlYDeXlJiwtmBoNmXS2NTNHUAJFRvVF1xlgK360-_OQROByVruZxxJpU2uK3nED0hhXxrqf-R04bXRWNtip7zo-qQeiD51O2KYT8Cq7mc94FhYHbw8U6v3Y0jEDt5TPYNW4Dwl5oemfNXGboSbRU_9LiO-TsSce-BIOy1WMaXoPorBuOotG9OrsOMJHc71AjuKvwkpP0EsujDTsncA2BDL9o1I2cSt2ZdWfndEoDxgzYcay0bZ0ly_ERvsTMk8SXQ3g3ZhsgKConPYOARNRMOsJ06a5PwJo-EGZB5dmhjmIlxvnE6BkZXVeLXcZ50CzyQXfm1HlgpZjQIT4cxX_DUtts7gxYp9DIK6p0Ec3laDBtfv9PjNDLNwFBIzQroFV8JKR_bsQBgTCMYr6jY0jSYz2-j626T6I5TsDgBpttBeikRudaa7pEKDT-stbzo2JT8g6C9g8xitUBCmrOymOcrV-Euy34u-wx4VeU6HIQUPLILtdT4DQ-xnb6HJoCaXvEAP3QXaBDoBOUiwEjw6jZFLzENfLoz5B2QxPTfv8SQzd1Nen9RKPSKZfaR8-kHMTtN9GmGjEt61OnjG1mRSCqP4743NGjYJdLIr9ug9FHfPSIDVezxtF5R-BxViSfv9Ryaar6LtXb3rh9wGTija7DoUjsmdhcT_R2itrVDhKfU8hkt0zSpziz5V_xeQuRKTfxzCYw3atUaO4pfhQoyCKYpAbbjVE2vuZ4_3XVXEpoOnnGV-JqdGyYaAJ6-e8KyS4Ww064I7sHwFxrjKLbMx3NIj-PvQ1bVr9aVAxkTNukTKWmvhYlEzU7zfV6QPaTLuMh5tbmruwtkrtEfsP1YbMnBMnDRbjdJ_G9_FAzHy0)
 
-1.1.1 Setup Vendor bgz-receiver
+## 1.1.1 Setup Vendor bgz-receiver
 1.1.1.1 Registreer endpoints
 
 POST /internal/didman/v1/did/{{did-vendor}}/endpoint
-body 1:
-{
-  "type": "fhir",
-  "endpoint": "{{proxy-address}}/fhir"
-}
+`body 1:`
+`{`
+  `"type": "fhir",`
+  `"endpoint": "{{proxy-address}}/fhir"`
+`}`
 
-body 2:
-{
-  "type": "oauth",
-  "endpoint": "{{proxy-address}}/oauth"
-}
+`body 2:`
+`{`
+  `"type": "oauth",`
+  `"endpoint": "{{proxy-address}}/oauth"`
+`}`
 
-body 3:
-{
-  "type": "notification",
-  "endpoint": "{{proxy-address}}/notification"
-}
+`body 3:`
+`{`
+  `"type": "notification",`
+  `"endpoint": "{{proxy-address}}/notification"`
+`}`
 
 1.1.1.2 Registreer compoundService bgz-receiver
 POST /internal/didman/v1/did/{{vendorDid}}/compoundservice
 
-body:
-{
-  "type": "bgz-receiver",
-  "serviceEndpoint": {
-    "oauth": "{{vendorDid}}/serviceEndpoint?type=oauth",
-    "notification": "{{vendorDid}}/serviceEndpoint?type=notification"
-  }
-}
+`body:`
+`{`
+  `"type": "bgz-receiver",`
+  `"serviceEndpoint": {`
+    `"oauth": "{{vendorDid}}/serviceEndpoint?type=oauth",`
+    `"notification": "{{vendorDid}}/serviceEndpoint?type=notification"`
+  `}`
+`}`
 
 1.1.1.3 Registreer compoundService bgz-sender
 POST /internal/didman/v1/did/{{did-vendor}}/compoundservice
 
-body:
-{
-  "type": "bgz-sender",
-  "serviceEndpoint": {
-    "oauth": {{vendorDid}}/serviceEndpoint?type=oauth,
-    "fhir": {{vendorDid}}/serviceEndpoint?type=fhir
-  }
-}
+`body:`
+`{`
+  `"type": "bgz-sender",`
+  `"serviceEndpoint": {`
+    `"oauth": {{vendorDid}}/serviceEndpoint?type=oauth,`
+    `"fhir": {{vendorDid}}/serviceEndpoint?type=fhir`
+  `}`
+`}`
 
 1.1.3 Aanmaken VzvzUraCredential 
 Aanmaken van een VzvzUraCredential met de volgende inhoud:
 
-{
-  “type”:[“VerifiableCredential”,”VzvzUraCredential”],
-  “issuer”: ”<did:vzvz>”,
-  “credentialSubject”: {
-    “id”: ”<did:lspCareProvider>”,
-    “ura”: ”urn:oid:2.16.528.1.1007.3.3.<URA>”
-  }
-}
+`{`
+  `“type”:[“VerifiableCredential”,”VzvzUraCredential”],`
+  `“issuer”: ”<did:vzvz>”,`
+  `“credentialSubject”: {`
+    `“id”: ”<did:lspCareProvider>”,`
+    `“ura”: ”urn:oid:2.16.528.1.1007.3.3.<URA>”`
+  `}`
+`}`
 
 via standaard api: /internal/vcr/v2/issuer/vc
 
