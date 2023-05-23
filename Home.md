@@ -118,84 +118,30 @@ scope | 1..1 | Input:waarde uit Nuts Access Token Request: $.service (“bgz-sen
 </html>
 
 
-1.2.2 request transactietoken notificatie
-Het AORTA transactietoken voor berichtauthenticatie is een SAML Assertion en bevat de volgende elementen en attributen:
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-46b8cfa1-7fff-f4dc-4921-365ada3df0f9"><h3 dir="ltr" style="line-height:1.38;margin-top:16pt;margin-bottom:4pt;"><span style="font-size:13.999999999999998pt;font-family:Arial;color:#434343;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">1.2.2 request transactietoken notificatie</span></h3><p dir="ltr" style="line-height:1.38;margin-top:8pt;margin-bottom:0pt;"><span style="font-size:10.5pt;font-family:Roboto,sans-serif;color:#003366;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Het AORTA transactietoken voor berichtauthenticatie is een SAML Assertion en bevat de volgende elementen en attributen:</span></p><br /><div dir="ltr" style="margin-left:0pt;" align="left">
 
-Element/@Attribuut
-Cardinaliteit
-Vaste waarde
-Toelichting
-@ID
-1..1
--
-Unieke identificatie van de Assertion
-@Version
-1..1
-"2.0"
-Gebruikte SAML versie
-@IssueInstant
-1..1
--
-Tijdstip van uitgifte van de Assertion.
-Issuer
-1..1
--
-URA van de initiërende organisatie, d.w.z. de organisatie aan de start van de keten.
-Vullen met URA van sender-nuts (opgezocht via VzvzUraCredential)
-Formaat: "urn:oid:2.16.528.1.1007.3.3.<URA>"
-Issuer.@Format
-1..1
-"urn:oasis:names:tc:SAML:2.0:nameid-format:entity"
-fixed
-Subject.NameID
-1..1
--
+Element/@Attribuut | Cardinaliteit | Vaste waarde | Toelichting
+-- | -- | -- | --
+@ID | 1..1 | - | Unieke identificatie van de Assertion
+@Version | 1..1 | "2.0" | Gebruikte SAML versie
+@IssueInstant | 1..1 | - | Tijdstip van uitgifte van de Assertion.
+Issuer | 1..1 | - | URA van de initiërende organisatie, d.w.z. de organisatie aan de start van de keten.Vullen met URA van sender-nuts (opgezocht via VzvzUraCredential)Formaat: "urn:oid:2.16.528.1.1007.3.3.<URA>"
+Issuer.@Format | 1..1 | "urn:oasis:names:tc:SAML:2.0:nameid-format:entity" | fixed
+Subject.NameID | 1..1 | - | Hackathon: van Test-UZI-pas MarvinBevat zowel de UZI van de geauthentiseerde zorgverlener/medewerker alsmede diens rolcode.Formaat: "<UZI-nummer>:<UZI-rolcode>"Wanneer de handtekening is geplaatst met een servercertificaat, dan moet dit veld worden leeggelaten.
+Subject.SubjectConfirmation.@Method | 1..1 | "urn:oasis:names:tc:SAML:2.0:cm:holder-of-key" | fixed
+Subject.SubjectConfirmation.SubjectConfirmationData.KeyInfo.X509Data | 1..1 | - | Hackathon: van Test-UZI-pas MarvinX.509 serial van de UZI-pas (zorgverlener of medewerker op naam) of van het servercertificaat waarmee de handtekening is geplaatst.
+Conditions.@NotBefore | 1..1 | - | slim vullen obv praktijk hackathon
+Conditions.@NotOnOrAfter | 1..1 | - | Mag maximaal 90 minuut na @NotBefore liggen.
+Conditions.AudienceRestriction.Audience | 1..n | - | Keuze hackaton:urn:oid:2.16.840.1.113883.2.4.6.6.<applicatie-id van receiver-aorta>", en"urn:oid:2.16.840.1.113883.2.4.3.111.8.100"
+AuthnStatement.@AuthnInstant | 1..1 | - | Tijdstip van authenticatie van de gebruiker (Subject) of applicatie.
+AuthnStatement.AuthnContext.AuthnContextClassRef | 1..1 | Ingeval van ondertekening met pas: "urn:oasis:names:tc:SAML:2.0:ac:classes:SmartcardPKI"Ingeval van ondertekening met servercertificaat: "urn:oasis:names:tc:SAML:2.0:ac:classes:X509" | fixed
+AttributeStatement | 1..1 |   | Zie onderstaande tabel.
 
-
-Bevat zowel de UZI van de geauthentiseerde zorgverlener/medewerker alsmede diens rolcode.
-Formaat: "<UZI-nummer>:<UZI-rolcode>"
-Wanneer de handtekening is geplaatst met een servercertificaat, dan moet dit veld worden leeggelaten.
-Subject.SubjectConfirmation.@Method
-1..1
-"urn:oasis:names:tc:SAML:2.0:cm:holder-of-key"
-fixed
-Subject.SubjectConfirmation.SubjectConfirmationData.KeyInfo.X509Data
-1..1
--
-
-
-X.509 serial van de UZI-pas (zorgverlener of medewerker op naam) of van het servercertificaat waarmee de handtekening is geplaatst.
-Conditions.@NotBefore
-1..1
--
-slim vullen obv praktijk hackathon
-Conditions.@NotOnOrAfter
-1..1
--
-Mag maximaal 90 minuut na @NotBefore liggen.
-Conditions.AudienceRestriction.Audience
-1..n
--
-Keuze hackaton:
-
-urn:oid:2.16.840.1.113883.2.4.6.6.<applicatie-id van receiver-aorta>", en
-"urn:oid:2.16.840.1.113883.2.4.3.111.8.100"
-AuthnStatement.@AuthnInstant
-1..1
--
-Tijdstip van authenticatie van de gebruiker (Subject) of applicatie.
-AuthnStatement.AuthnContext.AuthnContextClassRef
-1..1
-Ingeval van ondertekening met pas: "urn:oasis:names:tc:SAML:2.0:ac:classes:SmartcardPKI"
-Ingeval van ondertekening met servercertificaat: "urn:oasis:names:tc:SAML:2.0:ac:classes:X509"
-fixed
-AttributeStatement
-1..1
-
-
-Zie onderstaande tabel.
-
-
+</div></b><!--EndFragment-->
+</body>
+</html>
 
 1.2.3 Attribute statement notificatie
 
