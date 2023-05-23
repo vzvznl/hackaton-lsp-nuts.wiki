@@ -143,57 +143,29 @@ AttributeStatement | 1..1 |   | Zie onderstaande tabel.
 </body>
 </html>
 
-1.2.3 Attribute statement notificatie
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-dd9e4245-7fff-4d3f-1aa7-df1028f3def6"><h3 dir="ltr" style="line-height:1.38;margin-top:16pt;margin-bottom:4pt;"><span style="font-size:13.999999999999998pt;font-family:Arial;color:#434343;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">1.2.3 Attribute statement notificatie</span></h3><br /><div dir="ltr" style="margin-left:0pt;" align="left">
 
-@Name
-Cardinaliteit
-AttributeValue
-Vaste waarde
-Toelichting
-"patientIdentifier"
+@Name | Cardinaliteit | AttributeValue
+-- | -- | --
+Vaste waarde | Toelichting
+"patientIdentifier"was eerst “burgerservicenummer” | 0..1 | - | ID van de patiënt.Verplicht bij patiëntgebonden interacties. Anders afwezig."urn:oid:2.16.840.1.113883.2.4.6.3.<BSN>" waar komt die vandaan?keuze hackathon: in Nuts Access Token Request de AuthorizationCredential opnemenlater: op een andere manier het bsn kenbaar maken, bijv. “NutsBehandelovereenkomstCredential” opnemen
+“messageIdRoot” | 1..1 | "2.16.840.1.113883.2.4.3.111.15.4" |  
+“messageIdExt” | 1..1 | - | Marvin genereert uuid (rfc 4122)
+“InteractionId” | 1..1 | - | “create:Task:2.0:request"
+“contextCodeSystem” | 1..1 | "2.16.840.1.113883.2.4.3.111.15.1" |  
+“contextCode” | 1..1 | - | “BGZ”
+“autorisatieregel/context” | 0..1 | - | n/a
+“applicationID” | 1..1 | - | appid van RB Nuts In
 
-was eerst “burgerservicenummer”
-0..1
--
-ID van de patiënt.
-Verplicht bij patiëntgebonden interacties. Anders afwezig.
-"urn:oid:2.16.840.1.113883.2.4.6.3.<BSN>" waar komt die vandaan?
-keuze hackathon: in Nuts Access Token Request de AuthorizationCredential opnemen
-later: op een andere manier het bsn kenbaar maken, bijv. “NutsBehandelovereenkomstCredential” opnemen
-“messageIdRoot”
-1..1
-"2.16.840.1.113883.2.4.3.111.15.4"
-
-
-“messageIdExt” 
-1..1
--
-
-“InteractionId”
-1..1
--
-“create:Task:2.0:request"
-“contextCodeSystem”
-1..1
-"2.16.840.1.113883.2.4.3.111.15.1"
-
-
- “contextCode” 
-1..1
--
-“BGZ”
-“autorisatieregel/context” 
-0..1
--
-n/a
-“applicationID” 
-1..1
--
-appid van RB Nuts In
+</div></b><!--EndFragment-->
+</body>
+</html>
 
 <html>
 <body>
-<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-b3b03e53-7fff-a78d-2a80-0a09659b3e07"><h3 dir="ltr" style="line-height:1.38;margin-top:24pt;margin-bottom:4pt;"><span style="font-size:13.999999999999998pt;font-family:Arial;color:#434343;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Task in TA NP en in AoF 0.7</span></h3><p dir="ltr" style="line-height:1.38;margin-top:12pt;margin-bottom:12pt;"><span style="font-size:11pt;font-family:Arial;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Onderstaande tabel bevat het profiel van de FHIR Task in de TA Notified Pull (initiële notificatie), in vergelijking tot de FHIR Task in AoF 0.7.</span></p><div dir="ltr" style="margin-left:0pt;" align="left">
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-85148796-7fff-067c-52c8-0003b8e986dd"><h3 dir="ltr" style="line-height:1.38;margin-top:24pt;margin-bottom:4pt;"><span style="font-size:13.999999999999998pt;font-family:Arial;color:#434343;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Task in TA NP en in AoF 0.7</span></h3><p dir="ltr" style="line-height:1.38;margin-top:12pt;margin-bottom:12pt;"><span style="font-size:11pt;font-family:Arial;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Onderstaande tabel bevat het profiel van de FHIR Task in de TA Notified Pull (initiële notificatie), in vergelijking tot de FHIR Task in AoF 0.7.</span></p><div dir="ltr" style="margin-left:0pt;" align="left">
 
 TA  Notified Pull (STU3) | AoF 0.7  (R4)
 -- | --
