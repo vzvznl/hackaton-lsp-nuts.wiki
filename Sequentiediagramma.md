@@ -90,66 +90,29 @@ consent_token_type | 0..1 | n/a
 scope | 1..1 | Input:waarde uit Nuts Access Token Request: $.service (“bgz-sender”)scope:“create:Task:2.0:request~aorta.contextcode.BGZ~normaal".
 
 </div></b><!--EndFragment-->
+<html>
+<body>
+<!--StartFragment--><b style="font-weight:normal;" id="docs-internal-guid-a6ba7988-7fff-05b3-941c-acfc1d0ffe46"><h3 dir="ltr" style="line-height:1.38;margin-top:16pt;margin-bottom:4pt;"><span style="font-size:13.999999999999998pt;font-family:Arial;color:#434343;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">1.2.1 Request aorta access token voor notificatie</span></h3><div dir="ltr" style="margin-left:0pt;" align="left">
+
+Parameter | Cardinaliteit | Toelichting
+-- | -- | --
+grant_type | 1..1 | Vaste waarde "urn:ietf:params:oauth:grant-type:token-exchange"
+client_id | 0..1 | Het appID van de client die een FHIR-interactie wil initiëren. Hoeft slechts te worden meegezonden, wanneer het niet is opgenomen in het actor_token. Vooralsnog daarom slechts van toepassing voor interacties vanuit een GBP.Formaat: "urn:oid:2.16.840.1.113883.2.4.6.6.<applicatie-id>".Vullen met 1 fixed appid van de applicatie Resource Broker Nuts in, die fungeert als GBZ-applicatie
+audience | 1..1 | vullen met appid van receiver-aortaFormaat van een appID: "urn:oid:2.16.840.1.113883.2.4.6.6.<applicatie-id>".
+requested_token_type | 1..1 | Vaste waarde "urn:ietf:params:oauth:token-type:jwt".
+subject_token | 1..1 | Keuze hackathon: Subject-token vullen met transactie-token gesigned met UZI-pas. Zie tabel 1.2.2 request transactietoken.Uitleg:als subject-token is gevuld met transactie-token gesigned met URA dan is mandaat_token nodig.als subject-token is gevuld met transactie-token gesigned met UZI-pas dan is geen mandaat_token nodig.DXC kan zelf vooraf transactie-tokens aanmaken
+subject_token_type | 1..1 | Vaste waarde "urn:ietf:params:oauth:token-type:saml2".
+actor_token | 0..1 | Keuze hackathon: n/aNa hackathon: samen bepalen hoe de zekerheden die nu worden gecommuniceerd via de verschillende types token (o.a. subject, mandaat, inschrijving) het beste kunnen worden ingevuld, bijv. op basis van credentials.
+actor_token_type | 0..1 | n/a
+registration_token | 0..1 | Keuze hackathon: n/aNa hackathon: samen bepalen hoe de zekerheden die nu worden gecommuniceerd via de verschillende types token (o.a. subject, mandaat, inschrijving) het beste kunnen worden ingevuld, bijv. op basis van credentials.
+registration_token_type | 0..1 | n/a
+consent_token | 0..1 | n/a
+consent_token_type | 0..1 | n/a
+scope | 1..1 | Input:waarde uit Nuts Access Token Request: $.service (“bgz-sender”)scope:“create:Task:2.0:request~aorta.contextcode.BGZ~normaal".
+
+</div></b><!--EndFragment-->
 </body>
-</html>1.2.1 Request aorta access token voor notificatie
-Parameter
-Cardinaliteit
-Toelichting
-grant_type
-1..1
-Vaste waarde "urn:ietf:params:oauth:grant-type:token-exchange"
-client_id
-0..1
-Het appID van de client die een FHIR-interactie wil initiëren. Hoeft slechts te worden meegezonden, wanneer het niet is opgenomen in het actor_token. Vooralsnog daarom slechts van toepassing voor interacties vanuit een GBP.
-Formaat: "urn:oid:2.16.840.1.113883.2.4.6.6.<applicatie-id>".
-Vullen met 1 fixed appid van de applicatie Resource Broker Nuts in, die fungeert als GBZ-applicatie
-audience
-1..1
-vullen met appid van receiver-aorta
-Formaat van een appID: "urn:oid:2.16.840.1.113883.2.4.6.6.<applicatie-id>".
-requested_token_type 
-1..1
-Vaste waarde "urn:ietf:params:oauth:token-type:jwt".
-subject_token
-1..1
-Keuze hackathon: Subject-token vullen met transactie-token gesigned met UZI-pas. Zie tabel [1.2.2 request transactietoken](https://docs.google.com/document/d/1QX9EWxHMctY9XK-skDlbKU1VvvhA9lG1AqCYyBNNjZs/edit#heading=h.bclp4hv0fbov).
-
-Uitleg:
-als subject-token is gevuld met transactie-token gesigned met URA dan is mandaat_token nodig.
-als subject-token is gevuld met transactie-token gesigned met UZI-pas dan is geen mandaat_token nodig.
-
-DXC kan zelf vooraf transactie-tokens aanmaken
-subject_token_type  
-1..1
-Vaste waarde "urn:ietf:params:oauth:token-type:saml2". 
-actor_token
-0..1
-Keuze hackathon: n/a
-Na hackathon: samen bepalen hoe de zekerheden die nu worden gecommuniceerd via de verschillende types token (o.a. subject, mandaat, inschrijving) het beste kunnen worden ingevuld, bijv. op basis van credentials.
-actor_token_type
-0..1
-n/a
-registration_token
-0..1
-Keuze hackathon: n/a
-Na hackathon: samen bepalen hoe de zekerheden die nu worden gecommuniceerd via de verschillende types token (o.a. subject, mandaat, inschrijving) het beste kunnen worden ingevuld, bijv. op basis van credentials.
-registration_token_type
-0..1
-n/a
-consent_token
-0..1
-n/a
-consent_token_type
-0..1
-n/a
-scope
-1..1
-Input:
-waarde uit Nuts Access Token Request: $.service (“bgz-sender”)
-
-scope:
-“create:Task:2.0:request~aorta.contextcode.BGZ~normaal".
-
+</html>
 
 
 1.2.2 request transactietoken notificatie
@@ -319,4 +282,61 @@ definitionReference | 0..1 | Optional reference to an ActivityDefinition definin
 [Pull van LSP naar Nuts](https://www.planttext.com/?text=xLVDJkH64BxxAKhaa471ArXf4mK1sW72Bae4Q80v4A9LZrrZ6ZpTtkxs07F82-KnycAfQhSz7djO4N798PVHz4zLVLNzrOy_MYUCAsTv94gdLJcRe86TTpjHvAJB4JREYxaH6IgO2mKPPZX7PI7Lsa2AO311EKUp1HDvpniMLOfc8x8FKXN2Y1aSwgSBaQPIPV1XEuec-WasRhJ9X50JYNGP1kVAaVOCpUO6VFURpExSOLvYHF9E9h8Goi762AqkJO9mb4kaZS7JwILT5nPC0jgmdftjYAm3MGXcnZVZcrhZ9oEUEneFuMOOIrKfcKWLrBpVxjqRgoD_QwvgMpzsBWqfUaPQuIJ29HeA2IdtCXJND0Xzw08Sde-kXl5PwIpygei2SwLJ9CIV3AAA05PDD9VZ2wEVdhtsY-5bZUXzHs0KtkQCTDPtFdG0d5sJwKl_PZ0Oerdul_mCvuPVP8JfYf_LrRR6drVZK5suVBOEPnlXpayjj_VtuKgZ8vfmO9gGCR_GF1XvprGJsZW18adGMd3wWRRszwCeCxeiOBoyTrzAiWEYA4wFhISeuPgWCpYTCWvOhF1ipgGLER5QAeT696JPqd-MkXBsWU97N8eFw7SNFWkHaovw49cbB37LK4h7TtMWguAXFgaaoLeKvLeJF3OIx35Iz0unmbsWJ19PyEjBvTSy999Fg3RqXk-1JPxlb80JYhrgEq2eMwahYQ6YSOJOiKlnPaE_F2Lt39eKVotHKWA9CgLCId1_pyCxs09RJkunSHMqBRXLlvC9RSBw3qXKSsOJNP1aWqEhMAQnHNTm--TUGX729vSGL5uMfIcqHJqjBHviCbuIc0jwEPFG2Zo9QxGJB3ZoZvW_O9iYjWh3hHeCB-ER8UWfS2em5JTfbn_VQPArbYkDj33Gapa7NgRCBeztqrjJcYrpJV1BWfDRgEbnXwuM8gaP_oLrIWZZDnHdNqgdqcv144_9T0qb9a_eZKmfEKgrVau92roDwFoTt-M4O21-KH7xZlts1jgPGPGAQaAKscczIyOSH-bkaHZYd7AIT0mO80V47yJBaysWgHS100uMY-c2-Afddc94u3o5vWgzAgMjgubB-acFdCg4SSQkIg2URqsC7IjmHkT8iQQaVCG58K2okUek_ouqFlW2-0tFBGgJtC5uCLzS6t7KShyq8lIXhV2MrMgpKRXI6clczJNDABWfFJs5ulZqE6Xv2wfbkwnmrUkt8glrl0hREhfyRniTFbj2z2QMKZsax_dqsk8Iw1eE0IpexJAjivmBMj8Sh12YMX8VedKUrovtG3OvurEbNJIulRwXndKg79KygjZDyarLRasCo4sabaKTPAA5yJCHmIQBj6ay_zjyZRaOS1uEBqRHkXoaLCeWfq9AZioeioX9j7ZafikZshoax6MYD8LhMG-sVDMYAibdP5fPdyMLMj_pWi7pauvDojoPg9DpvM7ze1E_s7LimNheILhjxukVQRZJh8tq0OVwLP7sP0YT-rzPVfFT5DkTpCy0DD-SAkdattyP0d7o-NGKBtjrPypnpzkUSdZ8wGmHxLbbxQX2S-jkpyuFqFTrJT_rGoyfeR7srJh03y7rAxzAgDNZk5sTTTqELElUOB92fmJytmt-cztWzKMyMyPVG6T21VTK65PagH9xm5j3rdpK6sowyLf-hkp2L9j7ghbz-jMsWexM9qxSWxNNozc3RxQnb-ulOz3kPUsFftvkxVMGLxhQKalBNjgWBKEZhIlaCjTRXpwbLwj9wxGg4w6whXxsA-17-Ybd-Jy0)
 
 1.4 Notificatie van sender-aorta naar receiver-nuts
-[Notificatie van sender-aorta naar receiver-nuts](https://www.planttext.com/?text=fLR1Rjj64BtpAmRgeJ8g5dPGfuWW2Q7jrX7QM8Paww2q29RaI5vBscLtbugiGtyedv4Vo-noAL6aqnh8XH2vCszcthoPrLjjc3BvUXMmt4YHhsDKSFRpMH0ORbO8hL6sKMo10ZPCm08Nk46X8PLIGOgWC46-GTM1c3_Q3nf5YgeLw2KN6LDi3HToUylIb8i5d9y6GIotq9f9jM1Cn1p96DeZOGXzWUga1J_yoHSFvcALOq3-XYSyOy90QunQvYf1k5nnf0_jxN12vao3Ia0gYtDs6b1qe0W-p7GsdPM8ruezrH0lO1Q5N1GWCHSUvjLfmsugBftLHfInNjUC8c9FSSqCHvYW8ae8tFaGhwbtEgyvpKRZwp2wS6Ox5fTblAb1fmgrHcKPBA0Bt3JLtkENrxN2ez7uBWflSgFX3vbbk18oHMBYMY6A0E0OVsyStYgvVNBejz6ahFHLpM7iUtv3cANDUIs1ctiAFN5QWFOKrSxzjEqTATlfCQP7HHQcLSGQ2ON1v4aRNBUypQ-LVWjfI8ssqPJj_JZQApCKbeMrH0DIBe6wx5a7KZuJ7TXHnwI89LDEez7jsA5Qm23ez-6EN4dLje_x3jjnGBLK_D5EXf5BUlRxGH2G5djXEB3TxCBKcxXyxFZigh8dwuMIUROt8up7d5E1mB9iUFMZTZx4I8n6uNnk6QX1K3WAPfNGfTaqOvaRgc4evXBQ5BH3vHfKB35SYf2deKPp4ZZXs2HLqeNsiKMdYEqCxSDI4VWmrlmzOqj8f212p4TNzpDLi2GXmVfZdo8DGPUej4JzjaqUh0P8IF_ag6cKMPxIJ2VOxxdeWmxeF7x4n8Vem0TAK2h_zZTyKBZOl-X4PkJPh7JmrxyzIjNWrYGaBFkQvIgJ6kKyrpWu2TnebamqajEPhPEogvJpqGrBv_cW0nlrVuCwHabNGy4D__9PKT3Vtmt7uHwhBYydu2A9GcfMQIifYNExXPqI42hktAdcZkabpOBl7QstRYFEJz2iZLpiuORPUKhe3OhTI22q_LwC0MvNaXCjaXSwEQz2JAHbkAcNxSwR5hbvs46YY0LXE5jvAt0RZE9NjrMNhYUcaWUOxZQxUyKkzrxGpXNpbvUR0PxwjvCzuD7UAojh8gqfivGnMjTmDRpoAD-JrU6EBV8gtxytinBdHRavcfDAPYbFQKEL65Qo9NknfedreX_DxpL-Az4oqngsjxPBsFKw-8_ib5yXJWfH8PPYaDlsKsIH3moKYTJvEjm-NPXBzOckWgRyobWUet9ZXOsqUesP7JmRkcJWM_O73e8A1TMxi3bRlKRc1LRLwn3PUTF_Ytnb3Y6EPhrow4RwU9jKJeiruRVfyM6ArPrYD-1RUj2_pgy0)
+[Notificatie van sender-aorta naar receiver-nuts](https://www.planttext.com/?text=fLR1Rjj64BtpAmRgeJ8g5dPGfuWW2Q7jrX7QM8Paww2q29RaI5vBscLtbugiGtyedv4Vo-noAL6aqnh8XH2vCszcthoPrLjjc3BvUXMmt4YHhsDKSFRpMH0ORbO8hL6sKMo10ZPCm08Nk46X8PLIGOgWC46-GTM1c3_Q3nf5YgeLw2KN6LDi3HToUylIb8i5d9y6GIotq9f9jM1Cn1p96DeZOGXzWUga1J_yoHSFvcALOq3-XYSyOy90QunQvYf1k5nnf0_jxN12vao3Ia0gYtDs6b1qe0W-p7GsdPM8ruezrH0lO1Q5N1GWCHSUvjLfmsugBftLHfInNjUC8c9FSSqCHvYW8ae8tFaGhwbtEgyvpKRZwp2wS6Ox5fTblAb1fmgrHcKPBA0Bt3JLtkENrxN2ez7uBWflSgFX3vbbk18oHMBYMY6A0E0OVsyStYgvVNBejz6ahFHLpM7iUtv3cANDUIs1ctiAFN5QWFOKrSxzjEqTATlfCQP7HHQcLSGQ2ON1v4aRNBUypQ-LVWjfI8ssqPJj_JZQApCKbeMrH0DIBe6wx5a7KZuJ7TXHnwI89LDEez7jsA5Qm23ez-6EN4dLje_x3jjnGBLK_D5EXf5BUlRxGH2G5djXEB3TxCBKcxXyxFZigh8dwuMIUROt8up7d5E1mB9iUFMZTZx4I8n6uNnk6QX1K3WAPfNGfTaqOvaRgc4evXBQ5BH3vHfKB35SYf2deKPp4ZZXs2HLqeNsiKMdYEqCxSDI4VWmrlmzOqj8f212p4TNzpDLi2GXmVfZdo8DGPUej4JzjaqUh0P8IF_ag6cKMPxIJ2VOxxdeWmxeF7x4n8Vem0TAK2h_zZTyKBZOl-X4PkJPh7JmrxyzIjNWrYGaBFkQvIgJ6kKyrpWu2TnebamqajEPhPEogvJpqGrBv_cW0nlrVuCwHabNGy4D__9PKT3Vtmt7uHwhBYydu2A9GcfMQIifYNExXPqI42hktAdcZkabpOBl7QstRYFEJz2iZLpiuORPUKhe3OhTI22q_LwC0MvNaXCjaXSwEQz2JAHbkAcNxSwR5hbvs46YY0LXE5jvAt0RZE9NjrMNhYUcaWUOxZQxUyKkzrxGpXNpbvUR0PxwjvCzuD7UAojh8gqfivGnMjTmDRpoAD-JrU6EBV8gtxytinBdHRavcfDAPYbFQKEL65Qo9NknfedreX_DxpL-Az4oqngsjxPBsFKw-8_ib5yXJWfH8PPYaDlsKsIH3moKYTJvEjm-NPXBzOckWgRyobWUet9ZXOsqUesP7JmRkcJWM_O73e8A1TMxi3bRlKRc1LRLwn3PUTF_Ytnb3Y6EPhrow4RwU9jKJeiruRVfyM6ArPrYD-1RUj2_pgy0)1.2.1 Request aorta access token voor notificatie
+Parameter
+Cardinaliteit
+Toelichting
+grant_type
+1..1
+Vaste waarde "urn:ietf:params:oauth:grant-type:token-exchange"
+client_id
+0..1
+Het appID van de client die een FHIR-interactie wil initiëren. Hoeft slechts te worden meegezonden, wanneer het niet is opgenomen in het actor_token. Vooralsnog daarom slechts van toepassing voor interacties vanuit een GBP.
+Formaat: "urn:oid:2.16.840.1.113883.2.4.6.6.<applicatie-id>".
+Vullen met 1 fixed appid van de applicatie Resource Broker Nuts in, die fungeert als GBZ-applicatie
+audience
+1..1
+vullen met appid van receiver-aorta
+Formaat van een appID: "urn:oid:2.16.840.1.113883.2.4.6.6.<applicatie-id>".
+requested_token_type 
+1..1
+Vaste waarde "urn:ietf:params:oauth:token-type:jwt".
+subject_token
+1..1
+Keuze hackathon: Subject-token vullen met transactie-token gesigned met UZI-pas. Zie tabel [1.2.2 request transactietoken](https://docs.google.com/document/d/1QX9EWxHMctY9XK-skDlbKU1VvvhA9lG1AqCYyBNNjZs/edit#heading=h.bclp4hv0fbov).
+
+Uitleg:
+als subject-token is gevuld met transactie-token gesigned met URA dan is mandaat_token nodig.
+als subject-token is gevuld met transactie-token gesigned met UZI-pas dan is geen mandaat_token nodig.
+
+DXC kan zelf vooraf transactie-tokens aanmaken
+subject_token_type  
+1..1
+Vaste waarde "urn:ietf:params:oauth:token-type:saml2". 
+actor_token
+0..1
+Keuze hackathon: n/a
+Na hackathon: samen bepalen hoe de zekerheden die nu worden gecommuniceerd via de verschillende types token (o.a. subject, mandaat, inschrijving) het beste kunnen worden ingevuld, bijv. op basis van credentials.
+actor_token_type
+0..1
+n/a
+registration_token
+0..1
+Keuze hackathon: n/a
+Na hackathon: samen bepalen hoe de zekerheden die nu worden gecommuniceerd via de verschillende types token (o.a. subject, mandaat, inschrijving) het beste kunnen worden ingevuld, bijv. op basis van credentials.
+registration_token_type
+0..1
+n/a
+consent_token
+0..1
+n/a
+consent_token_type
+0..1
+n/a
+scope
+1..1
+Input:
+waarde uit Nuts Access Token Request: $.service (“bgz-sender”)
+
+scope:
+“create:Task:2.0:request~aorta.contextcode.BGZ~normaal".
